@@ -67,7 +67,7 @@
   const PRICES = { 12: 12, 16: 18, topping: 2 };
   const pick = { pepperoni: 'left', mushroom: 'right', olive: 'off', pepper: 'off', onion: 'off', basil: 'right' };
   $('#toppings').innerHTML = Object.entries(TOPS).map(([id, name]) =>
-    `<fieldset class="seg"><legend>${name}</legend><div>${PLACES.map(([v, l]) => `<label><input type="radio" name="${id}" value="${v}"${v === pick[id] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>`).join('');
+    `<fieldset class="seg"><legend class="vh">${name}</legend><span class="name" aria-hidden="true">${name}</span><div>${PLACES.map(([v, l]) => `<label><input type="radio" name="${id}" value="${v}"${v === pick[id] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>`).join('');
   function bill() {
     const size = $('input[name=size]:checked').value;
     const rows = [[`${size} inch, sauce and cheese`, PRICES[size]]];

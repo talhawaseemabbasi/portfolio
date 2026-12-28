@@ -221,7 +221,7 @@
       s.X = calm.matches ? 1 : Math.min(1, s.X + dt / .55);
       const W = s.W * s.cell, H = s.H * s.cell, f = FEEL[s.name];
       gl.uniform2f(U.R, cv.width, cv.height);
-      gl.uniform2f(U.O, Math.round(r.left * d + (r.width * d - W) / 2), Math.round(r.top * d + (r.height * d - H) / 2));
+      gl.uniform2f(U.O, Math.round(r.left * d + (s.name === 'price' ? 0 : (r.width * d - W) / 2)), Math.round(r.top * d + (r.height * d - H) / 2));
       gl.uniform2f(U.M, m[0] * d, m[1] * d);
       gl.uniform1f(U.c, s.cell); gl.uniform1f(U.A, s.A); gl.uniform1f(U.X, s.X); gl.uniform1f(U.t, calm.matches ? 0 : now / 1000 % 900);
       gl.uniform1f(U.bob, calm.matches ? 0 : f.bob); gl.uniform1f(U.sea, f.sea && !calm.matches ? f.sea : 9999); gl.uniform1f(U.spread, f.spread * d); gl.uniform1f(U.down, r.top + r.height / 2 > h / 2 ? -1 : 1); gl.uniform1f(U.push, calm.matches ? 1 : (s.name === 'odds' ? 34 : 70) * d);
