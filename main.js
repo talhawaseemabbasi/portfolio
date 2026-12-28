@@ -111,7 +111,8 @@
   };
   layOdds(); judge(true);
   luck.addEventListener('input', judge);
-  let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(layOdds, 60); });
+  let plotW = plot.clientWidth;
+  new ResizeObserver(() => { if (plot.clientWidth !== plotW) { plotW = plot.clientWidth; layOdds(); } }).observe(plot);
 
   /* ---------- screenshots come into focus ---------- */
   function focusIn(pic, from) {

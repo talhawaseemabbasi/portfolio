@@ -175,7 +175,8 @@
     return { host, flat, name: host.dataset.scene, opt: {}, A: 0, X: 1, pix: null };
   });
   function paint(s, keep) {
-    const cw = s.host.clientWidth, ch = s.host.clientHeight; if (!cw) return;
+    const cw = s.host.clientWidth, ch = s.host.clientHeight; if (!cw || !ch) return;
+    s.cw = cw; s.ch = ch;
     const [W, H, fixed] = GRID[s.name](cw, ch);
     const c = s.flat.getContext('2d', { willReadFrequently: true });
     const old = keep && s.pix && s.W === W && s.H === H ? s.pix : null;
@@ -246,8 +247,13 @@
     start() {
       if (gl) { try { boot(); } catch (e) { console.warn(e); } }
       size();
-      let wait; const again = () => { clearTimeout(wait); wait = setTimeout(size, 120); };
-      let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW || cv.clientHeight !== h) { lastW = innerWidth; again(); } });
+      /* Safari can run this before the stylesheet applies, so measure again whenever a box changes. */
+      let wait; new ResizeObserver(() => { if (cv.clientWidth !== w || cv.clientHeight !== h) { clearTimeout(wait); wait = setTimeout(size, w ? 60 : 0); } }).observe(cv);
+      const boxes = new ResizeObserver((list) => {
+        list.forEach((e) => { const s = scenes.find((x) => x.host === e.target); if (s.host.clientWidth !== s.cw || s.host.clientHeight !== s.ch) paint(s); });
+        wake();
+      });
+      scenes.forEach((s) => boxes.observe(s.host));
       addEventListener('scroll', wake, { passive: true });
       document.addEventListener('visibilitychange', wake);
       calm.addEventListener('change', wake);

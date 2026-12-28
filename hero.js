@@ -110,7 +110,7 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
     size(); hero.classList.add('gl', 'ready'); kick();
-    addEventListener('resize', () => { size(); kick(); });
+    new ResizeObserver(() => { if (cv.clientWidth !== w || cv.clientHeight !== h) { size(); kick(); } }).observe(cv);
     document.addEventListener('visibilitychange', kick);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe(hero);
   };
