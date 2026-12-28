@@ -6,9 +6,9 @@
 <title>Talha Abbasi, full stack developer</title>
 <meta name="description" content="Talha Abbasi is a full stack developer working in TypeScript, React and Node.js. He builds quotation, ordering, payment and trading software. Try working models of each.">
 <link rel="canonical" href="https://talhawaseemabbasi.github.io/portfolio/">
-<meta name="theme-color" content="#F4F7FB">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Talha Abbasi builds software where the numbers have to be right">
+<meta property="og:title" content="Talha Abbasi turns hard problems into working software">
 <meta property="og:description" content="Full stack developer. TypeScript, React, Node.js. Working models of a quotation engine, a pizza builder and a trading system.">
 <meta property="og:url" content="https://talhawaseemabbasi.github.io/portfolio/">
 <meta property="og:image" content="https://talhawaseemabbasi.github.io/portfolio/assets/img/og.png">
@@ -16,7 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.remove("js")},3000)</script>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Talha Abbasi","jobTitle":"Full Stack Developer","worksFor":{"@type":"Organization","name":"Codynex","url":"https://codynex.com/"},"alumniOf":"Capital University of Science and Technology","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"email":"mailto:talhawaseemabbasi@gmail.com","url":"https://talhawaseemabbasi.github.io/portfolio/","sameAs":["https://github.com/talhawaseemabbasi","https://linkedin.com/in/talha-abbasi-16a03b215"]}
@@ -24,86 +26,55 @@
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
+<canvas id="px" aria-hidden="true"></canvas>
 
-<!-- The one signature. Every copy on the page points at #ink. -->
-<svg class="defs" aria-hidden="true" focusable="false">
-  <defs>
-    <g id="ink"></g>
-    <filter id="grain" x="-5%" y="-10%" width="110%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.6" result="holes"/>
-      <feComposite in="SourceGraphic" in2="holes" operator="in"/>
-    </filter>
-  </defs>
-</svg>
-
-<header class="bar">
-  <a class="bar-name" href="#top">Talha Abbasi</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-    <a class="bar-cv" href="assets/Talha_Abbasi_Resume.pdf">Résumé<span class="wide">&nbsp;(PDF)</span></a>
-  </nav>
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Talha Abbasi, home"><svg width="30" height="30" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0 0h10v2H6v2H4V2H0zM4 5h2v1h1v1h1v1h1v2H7V9H3v1H1V8h1V7h1V6h1z"/></svg></a>
+  <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="assets/Talha_Abbasi_Resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
+  <button class="burger" id="open" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M3 7h20v2H3zM3 17h20v2H3z"/></svg></button>
 </header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <button class="burger close" id="close" aria-label="Close menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21"/></svg></button>
+  <nav aria-label="Menu"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="assets/Talha_Abbasi_Resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
+</div>
 
 <main>
 
-<section class="sheet hero" data-ply="white" aria-labelledby="h-top">
-  <span class="anchor" id="top"></span>
-  <div class="page">
-    <h1 id="h-top">Talha Abbasi builds software where the numbers have to be right.</h1>
-
-    <div class="intro">
-      <p>I'm a full stack developer at Codynex, working in TypeScript, React and Node.js. I've built a quotation system, a pizza shop's ordering, online payments, and a trading bot that would rather hold cash than guess.</p>
-      <p><a class="btn" href="mailto:talhawaseemabbasi@gmail.com">Email Talha</a><a class="btn quiet cv-small" href="assets/Talha_Abbasi_Resume.pdf">Résumé</a></p>
+<section class="hero" id="top" aria-labelledby="h-top">
+  <img class="still" src="assets/img/talha.webp" width="1050" height="1200" alt="Portrait of Talha Abbasi in a dark suit" fetchpriority="high">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="ui">
+    <div class="meta">
+      <div class="c1"><p class="big">Talha<br><span class="px">Abbasi</span></p><p class="blurb">At Codynex, shipping<br>client products.<br>Based in Rawalpindi,<br>working remotely.</p></div>
+      <div class="c2"><p class="big">Full stack<br><span class="px">Developer</span></p></div>
+      <div class="c3"><h2 class="label">What I do</h2><p>I take a product from the database to the last pixel, then test it and ship it.</p></div>
+      <div class="c4"><h2 class="label">Built with</h2><ul><li>TypeScript, React, Next.js</li><li>Node.js, NestJS, Express</li><li>PostgreSQL, MongoDB</li><li>Python, FastAPI</li><li>Three.js, GSAP</li><li>Docker, GitLab CI</li></ul></div>
     </div>
-
-    <div class="pad" id="pad">
-      <div class="pad-sheet p4" aria-hidden="true"></div>
-      <div class="pad-sheet p3" aria-hidden="true"></div>
-      <div class="pad-sheet p2" aria-hidden="true"></div>
-      <div class="pad-top">
-        <p class="pad-label" id="pad-label">Sign here. It goes through to every page below.</p>
-        <svg class="pad-ink" id="pad-ink" viewBox="0 0 600 190" role="img" aria-labelledby="pad-label">
-          <path class="pad-line" d="M24 150H576"/>
-          <path class="pad-x" d="M26 118l18 20M44 118l-18 20"/>
-          <use href="#ink"/>
-        </svg>
-        <div class="pad-tools">
-          <label for="typed">Or type your name</label>
-          <input id="typed" type="text" maxlength="22" autocomplete="off" spellcheck="false">
-          <button type="button" id="clear" hidden>Clear</button>
-        </div>
+    <div class="spacer"></div>
+    <div class="row">
+      <h1 id="h-top">I turn hard<br><span class="px">problems</span> into<br>working<br><span class="px">software</span></h1>
+      <div class="right">
+        <a class="btn" href="#work"><svg width="14" height="14" viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><path d="M3 0h1v4h1V3h1V2h1v2H6v1H5v1H4v1H3V6H2V5H1V4H0V2h1v1h1v1h1z"/></svg>See the work</a>
+        <ul class="chips"><li><a href="#work"><b>QuoteIQ</b><i>270+ commits</i></a></li><li><a href="#trademind"><b>TradeMind</b><i>980+ tests</i></a></li><li><a href="#papa-star"><b>Papa Star</b><i>live</i></a></li></ul>
       </div>
     </div>
-
-    <img class="portrait" src="assets/img/portrait.webp" width="1430" height="1980" alt="Talha Abbasi in a dark double-breasted suit, printed as a blue halftone" fetchpriority="high">
+    <div class="foot"><p>Open to developer roles and freelance. <a href="mailto:talhawaseemabbasi@gmail.com">Email me</a></p><p>3 featured builds and 6 more projects</p></div>
   </div>
 </section>
 
-<section class="sheet quote" data-ply="canary" aria-labelledby="h-quote">
-  <span class="anchor" id="work"></span>
-  <div class="page">
-    <div class="head">
-      <h2 id="h-quote">QuoteIQ prices a ship's shopping list.</h2>
-      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
-    </div>
-
-    <div class="story">
+<section class="part quote" id="work" aria-labelledby="h-quote">
+  <div class="scene s-ship" data-scene="ship"></div>
+  <div class="open">
+    <h2 id="h-quote"><span class="px">QuoteIQ</span> prices a ship’s shopping list</h2>
+    <div class="say">
       <p class="lead">Ships send suppliers long, untidy spreadsheets. QuoteIQ matches each line to stock and supplier lists, prices it, and hands back a one-sheet Excel quotation.</p>
       <p>I'm one of three core developers, with more than 270 commits. I built the supplier price-list imports, the markup engine and the client's export format. I also redesigned the Products, Settings and Export screens, and fixed the parsing for odd headings, wrong sheet sizes and units like kilos to pounds.</p>
-      <dl class="facts">
-        <div><dt>Built for</dt><dd>A ship supplier, at Codynex</dd></div>
-        <div><dt>Sized for</dt><dd>About 5,000 lines a day</dd></div>
-        <div><dt>Stack</dt><dd>NestJS, PostgreSQL with pgvector, Kysely, React 19, TanStack Query</dd></div>
-      </dl>
     </div>
-
-    <div class="model ladder" id="ladder">
+  </div>
+  <div class="demo ladder" id="ladder">
+    <div class="d-left">
       <h3>Try the markup engine</h3>
-      <p class="model-help">Six places can set a markup. The highest one switched on wins. The item and prices are made up.</p>
-      <p class="ask">Customer asks for <strong>tomatoes, fresh, 25 kg</strong>. The supplier charges <strong>$0.87 a pound</strong>.</p>
+      <p class="help">Six places can set a markup. The highest one switched on wins. The item and prices are made up.</p>
       <ol class="rungs">
         <li data-on="0"><label class="sw"><input type="checkbox"><span>This line only</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for this line only, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="25"><i aria-hidden="true">%</i></label></li>
         <li data-on="1"><label class="sw"><input type="checkbox" checked><span>This customer, this category</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for this customer and category, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="18"><i aria-hidden="true">%</i></label></li>
@@ -112,173 +83,124 @@
         <li data-on="0"><label class="sw"><input type="checkbox"><span>The customer</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for the customer, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="12"><i aria-hidden="true">%</i></label></li>
         <li data-on="1" class="base"><span class="sw"><span>The whole quotation</span></span><span class="state"></span><label class="pct"><span class="vh">Markup for the whole quotation, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="10"><i aria-hidden="true">%</i></label></li>
       </ol>
-      <div class="sum">
-        <dl>
-          <div><dt>Quantity</dt><dd id="q-qty">55.1156 lb</dd></div>
-          <div><dt>Unit price</dt><dd id="q-unit">$1.03</dd></div>
-        </dl>
-        <p class="total"><span>Line total</span><output id="q-total">$56.77</output></p>
-      </div>
-      <p class="float">Money is kept as exact decimals. Left to ordinary JavaScript numbers, this total comes out as <span id="q-float">56.769068</span>.</p>
+    </div>
+    <div class="d-right">
+      <p class="ask">A customer asks for <strong>tomatoes, fresh, 25 kg</strong>. The supplier charges <strong>$0.87 a pound</strong>. The line comes to</p>
+      <div class="scene s-price" data-scene="price"></div>
+      <output class="vh" id="q-total">$56.77</output>
+      <p class="sums"><span><b id="q-qty">55.1156 lb</b> at <b id="q-unit">$1.03</b></span></p>
+      <p class="help">Money is kept as exact decimals. Left to ordinary JavaScript numbers, this total comes out as <span id="q-float">56.769068</span>.</p>
     </div>
   </div>
+  <dl class="facts">
+    <div><dt>Built for</dt><dd>A ship supplier, at Codynex</dd></div>
+    <div><dt>Sized for</dt><dd>About 5,000 lines a day</dd></div>
+    <div class="w2"><dt>Stack</dt><dd>NestJS, PostgreSQL with pgvector, Kysely, React 19, TanStack Query</dd></div>
+  </dl>
 </section>
 
-<section class="sheet pizza" data-ply="pink" aria-labelledby="h-pizza">
-  <span class="anchor" id="papa-star"></span>
-  <div class="page">
-    <div class="head">
-      <h2 id="h-pizza">Papa Star adds up the pizza while you build it.</h2>
-      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
-    </div>
-
-    <div class="kitchen">
-    <div class="table" id="table">
-      <svg id="pie" viewBox="0 0 640 640" role="img" aria-label="Your pizza">
-        <circle class="crust" cx="320" cy="320" r="306"/>
-        <circle class="sauce" cx="320" cy="320" r="268"/>
-        <path class="cheese" d="M320 66c70-4 112 26 154 56s78 74 92 128-2 116-22 164-68 88-114 116-98 42-152 36-100-26-142-62-68-80-80-134 0-108 26-158 62-90 110-116 86-28 128-30Z"/>
-        <g id="tops"></g>
-        <path id="cut" class="cut" d="M320 20V620"/>
-      </svg>
-    </div>
-
-    <form class="model builder" id="builder">
+<section class="part pizza" id="papa-star" aria-labelledby="h-pizza">
+  <h2 id="h-pizza"><span class="px">Papa Star</span> adds up the pizza while you build it</h2>
+  <div class="kitchen">
+    <div class="scene s-pizza" data-scene="pizza" id="pie" role="img" aria-label="Your pizza"></div>
+    <form class="builder" id="builder">
       <h3>Build one</h3>
-      <p class="model-help">Same rule as the real builder: a topping on half costs the same as on the whole.</p>
-      <fieldset class="seg"><legend class="vh">Size</legend><span aria-hidden="true">Size</span><div class="row">
-        <label><input type="radio" name="size" value="12" checked><span>12 inch</span></label>
-        <label><input type="radio" name="size" value="16"><span>16 inch</span></label>
+      <p class="help">Same rule as the real builder: a topping on half costs the same as on the whole.</p>
+      <fieldset class="seg two"><legend>Size</legend><div>
+        <label><input type="radio" name="size" value="12" checked><span>12 inch</span></label><label><input type="radio" name="size" value="16"><span>16 inch</span></label>
       </div></fieldset>
       <div id="toppings"></div>
-      <div class="bill">
-        <ul id="bill"></ul>
-        <p class="total"><span>Total</span><output id="p-total">$18.00</output></p>
-      </div>
+      <div class="bill"><ul id="bill"></ul><p class="total"><span>Total</span><output id="p-total">$18.00</output></p></div>
     </form>
-    </div>
-
-    <div class="story">
+  </div>
+  <div class="open flip">
+    <div class="say">
       <p class="lead">An ordering site and admin for a pizzeria in Katy, Texas. I was the lead contributor.</p>
       <p>I built the six-step Build Your Own flow with its live bill, toppings by the half and a cart. Behind a login, staff manage orders, prices, availability and promotions. The codebase has more than 120 unit tests and end-to-end tests in Playwright, and ships with Docker and GitLab CI.</p>
-      <dl class="facts">
-        <div><dt>Stack</dt><dd>Next.js 16, TypeScript, Zustand, Express 5, MongoDB</dd></div>
-        <div><dt>See it</dt><dd><a href="https://papa-star-pizza.netlify.app/">The 3D pizza builder</a><br><a href="https://papastarpizza.com/">The restaurant's site</a></dd></div>
-      </dl>
     </div>
+    <div class="go"><a class="btn" href="https://papa-star-pizza.netlify.app/">Open the 3D builder</a><a class="btn" href="https://papastarpizza.com/">Visit the restaurant’s site</a><dl class="facts one"><div><dt>Stack</dt><dd>Next.js 16, TypeScript, Zustand, Express 5, MongoDB</dd></div></dl></div>
   </div>
 </section>
 
-<section class="sheet trade" data-ply="green" aria-labelledby="h-trade">
-  <span class="anchor" id="trademind"></span>
-  <div class="page">
-    <div class="head">
-      <h2 id="h-trade">TradeMind tested 71 strategies and trusted none.</h2>
-      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
-    </div>
-
-    <div class="model odds" id="odds">
-      <div class="odds-top">
-        <div>
-          <h3>How often would luck alone do this well?</h3>
-          <p class="model-help">Each square is one strategy, corrected for testing so many at once. Drag the line to choose how much luck to allow. The plan fixed it at 5% before any test ran.</p>
-        </div>
-        <p class="verdict"><span id="o-count">0 of 71 clear the line</span><output id="o-verdict">Hold cash</output></p>
-      </div>
-      <div class="plot-row">
-        <div class="plot" id="plot">
-          <output class="flag" id="o-pct" for="luck" aria-hidden="true">5%</output>
-          <div class="dots" id="dots" aria-hidden="true"></div>
-          <input id="luck" type="range" min="1" max="100" step="1" value="5" aria-label="How much luck to allow, percent">
-          <div class="axis" aria-hidden="true"><span>Rarely</span><span>Nearly always</span></div>
-        </div>
-        <div class="aside"><div class="few" id="few" aria-hidden="true"></div><p>16 made too few trades to judge</p></div>
-      </div>
-    </div>
-
-    <div class="story">
+<section class="part trade" id="trademind" aria-labelledby="h-trade">
+  <div class="open">
+    <h2 id="h-trade"><span class="px">TradeMind</span> tested 71 strategies and trusted none</h2>
+    <div class="say">
       <p class="lead">A crypto trading system I built on my own time. It trades on paper only, and real trading stays locked behind 20 requirements.</p>
       <p>A risk engine blocks a trade whenever it isn't sure, and every decision to buy, sell, hold or suspend comes with its reasons. I registered the research plan first, then tested on 2019 to 2025 data with walk-forward testing and Holm correction. The research and production engines agree on 99.2% of entries.</p>
-      <dl class="facts">
-        <div><dt>Stack</dt><dd>Python, Freqtrade and FreqAI, FastAPI, React, Docker</dd></div>
-        <div><dt>Tests</dt><dd>More than 900 in Python, 80 in the frontend</dd></div>
-        <div><dt>Exchange check</dt><dd>11 of 11 passed on the Binance testnet</dd></div>
-      </dl>
     </div>
+  </div>
+  <div class="odds" id="odds">
+    <div class="odds-top">
+      <div><h3>How often would luck alone do this well?</h3><p class="help">Each block is one strategy, corrected for testing so many at once. Drag the line to choose how much luck to allow. The plan fixed it at 5% before any test ran.</p></div>
+      <p class="verdict"><output id="o-verdict">Hold cash</output><span id="o-count">0 of 71 clear the line</span></p>
+    </div>
+    <div class="plot" id="plot">
+      <div class="scene s-odds" data-scene="odds"></div>
+      <span class="flag" id="o-pct" aria-hidden="true">5%</span>
+      <input id="luck" type="range" min="1" max="100" step="1" value="5" aria-label="How much luck to allow, percent">
+    </div>
+    <div class="axis" aria-hidden="true"><span>Rarely</span><span>Nearly always</span></div>
+    <p class="few"><span id="few" aria-hidden="true"></span>16 more made too few trades to judge</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Tests</dt><dd>More than 900 in Python, 80 in the frontend</dd></div>
+    <div><dt>Exchange check</dt><dd>11 of 11 passed on the Binance testnet</dd></div>
+    <div class="w2"><dt>Stack</dt><dd>Python, Freqtrade and FreqAI, FastAPI, React, Docker</dd></div>
+  </dl>
+</section>
+
+<section class="part more" id="more" aria-labelledby="h-more">
+  <h2 id="h-more">Six <span class="px">more</span></h2>
+  <div class="shots">
+    <a class="shot" href="https://supnex.app/"><span class="pic"><img src="assets/img/supnex.webp" width="1600" height="1000" loading="lazy" alt="Supnex homepage with the headline Your store never sleeps"></span><h3>Supnex</h3><p>AI chat and voice for Shopify stores. I moved the homepage redesign into the React app and connected its pricing to Stripe.</p></a>
+    <a class="shot" href="https://codynex.com/"><span class="pic"><img src="assets/img/codynex.webp" width="1600" height="1000" loading="lazy" alt="Codynex homepage with an animated 3D scene beside the headline"></span><h3>Codynex</h3><p>The company's own site. I built it with a Three.js hero scene and staging previews for design drafts.</p></a>
+  </div>
+  <ul class="others">
+    <li><h3>TwoBrackets</h3><p>An agency site I designed and built alone, with a WebGL particle hero and light and dark themes.</p><p class="with">Next.js, TypeScript, GSAP, Three.js</p></li>
+    <li><h3>InternSeek</h3><p>My final year project. It matches students with internships and runs AI mock interviews.</p><p class="with">MongoDB, Express, React, Node.js</p></li>
+    <li><h3>Kansai Group</h3><p>A used car exporter in Japan: listings with bid requests, cargo tracking, an admin with roles, in English and Japanese.</p><p class="with">Next.js 16, Prisma, PostgreSQL</p></li>
+    <li><h3>Dynamic Island for Windows</h3><p>A small pill at the top of Windows 11 that opens to show music, battery, volume and notifications.</p><p class="with">Electron, Node.js, PowerShell</p></li>
+  </ul>
+</section>
+
+<section class="part record" id="experience" aria-labelledby="h-exp">
+  <h2 id="h-exp"><span class="px">Experience</span></h2>
+  <div class="jobs">
+    <article><p class="when">2025 to present</p><h3>Codynex</h3><div><p class="role">Full stack developer, full-time and remote</p><p>QuoteIQ, Papa Star Pizza, and the Supnex and Codynex websites. I take features from requirement to deployment with a distributed team.</p></div></article>
+    <article><p class="when">July to September 2025</p><h3>Arcana Info</h3><div><p class="role">Full stack developer intern, Islamabad</p><p>React components and Node.js and Express APIs on MongoDB for client web apps.</p></div></article>
+    <article><p class="when">Graduated July 2026</p><h3>CUST, Islamabad</h3><div><p class="role">BS Computer Science</p><p>Capital University of Science and Technology.</p></div></article>
   </div>
 </section>
 
-<section class="sheet more" data-ply="blue" aria-labelledby="h-more">
-  <span class="anchor" id="more"></span>
-  <div class="page">
-    <div class="head">
-      <h2 id="h-more">More things I've built</h2>
-      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
-    </div>
-    <div class="shots">
-      <a class="shot" href="https://supnex.app/">
-        <img src="assets/img/supnex.webp" width="1600" height="1000" loading="lazy" alt="Supnex homepage with the headline Your store never sleeps">
-        <h3>Supnex</h3>
-        <p>AI chat and voice for Shopify stores. I moved the homepage redesign into the React app and connected its pricing to Stripe.</p>
-      </a>
-      <a class="shot" href="https://codynex.com/">
-        <img src="assets/img/codynex.webp" width="1600" height="1000" loading="lazy" alt="Codynex homepage with an animated 3D scene beside the headline">
-        <h3>Codynex</h3>
-        <p>The company's own site. I built it with a Three.js hero scene and staging previews for design drafts.</p>
-      </a>
-    </div>
-    <ul class="others">
-      <li><h3>TwoBrackets</h3><p>An agency site I designed and built alone, with a WebGL particle hero and light and dark themes.</p><p class="with">Next.js, TypeScript, GSAP, Three.js</p></li>
-      <li><h3>InternSeek</h3><p>My final year project. It matches students with internships and runs AI mock interviews.</p><p class="with">MongoDB, Express, React, Node.js</p></li>
-      <li><h3>Kansai Group</h3><p>A used car exporter in Japan: listings with bid requests, cargo tracking, an admin with roles, in English and Japanese.</p><p class="with">Next.js 16, Prisma, PostgreSQL</p></li>
-      <li><h3>Dynamic Island for Windows</h3><p>A small pill at the top of Windows 11 that opens to show music, battery, volume and notifications.</p><p class="with">Electron, Node.js, PowerShell</p></li>
-    </ul>
-  </div>
+<section class="part skills" id="skills" aria-labelledby="h-skills">
+  <h2 id="h-skills">What I <span class="px">work with</span></h2>
+  <dl>
+    <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, HTML, CSS, C++</dd></div>
+    <div><dt>Frontend</dt><dd>React, Next.js, React Router 7, Vite, Tailwind CSS, Zustand, TanStack Query, GSAP, Motion, Three.js</dd></div>
+    <div><dt>Backend and data</dt><dd>Node.js, NestJS, Express, FastAPI, PostgreSQL, pgvector, Kysely, MongoDB, zod, ExcelJS</dd></div>
+    <div><dt>Testing</dt><dd>Vitest, Playwright, pytest, ruff, mypy, oxlint, ESLint, Prettier</dd></div>
+    <div><dt>Shipping</dt><dd>Docker Compose, nginx, GitLab CI, GitHub Actions, Netlify, Stripe, Git, Jira, Claude Code</dd></div>
+    <div class="certs"><dt>Certificates</dt><dd>Full Stack Developer, Introduction to Frontend Development, Introduction to AI, AI Fluency for Educators, Claude 101, Claude Code 101, Claude Code in Action, Introduction to Agent Skills</dd></div>
+  </dl>
 </section>
 
-<section class="sheet record" data-ply="white" aria-labelledby="h-exp">
-  <span class="anchor" id="experience"></span>
-  <div class="page">
-    <h2 id="h-exp">Experience</h2>
-    <div class="jobs">
-      <article><h3>Codynex</h3><p class="when">2025 to present</p><div><p class="role">Full stack developer, full-time and remote</p><p>QuoteIQ, Papa Star Pizza, and the Supnex and Codynex websites. I take features from requirement to deployment with a distributed team.</p></div></article>
-      <article><h3>Arcana Info</h3><p class="when">July to September 2025</p><div><p class="role">Full stack developer intern, Islamabad</p><p>React components and Node.js and Express APIs on MongoDB for client web apps.</p></div></article>
-      <article><h3>CUST, Islamabad</h3><p class="when">Graduated July 2026</p><div><p class="role">BS Computer Science</p><p>Capital University of Science and Technology.</p></div></article>
-    </div>
-    <div class="skills">
-      <h2>What I work with</h2>
-      <dl>
-        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, HTML, CSS, C++</dd></div>
-        <div><dt>Frontend</dt><dd>React, Next.js, React Router 7, Vite, Tailwind CSS, Zustand, TanStack Query, GSAP, Motion, Three.js</dd></div>
-        <div><dt>Backend and data</dt><dd>Node.js, NestJS, Express, FastAPI, PostgreSQL, pgvector, Kysely, MongoDB, zod, ExcelJS</dd></div>
-        <div><dt>Testing</dt><dd>Vitest, Playwright, pytest, ruff, mypy, oxlint, ESLint, Prettier</dd></div>
-        <div><dt>Shipping</dt><dd>Docker Compose, nginx, GitLab CI, GitHub Actions, Netlify, Stripe, Git, Jira, Claude Code</dd></div>
-        <div><dt>Certificates</dt><dd>Full Stack Developer, Introduction to Frontend Development, Introduction to AI, AI Fluency for Educators, Claude 101, Claude Code 101, Claude Code in Action, Introduction to Agent Skills</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="sheet last" data-ply="carbon" aria-labelledby="h-contact">
-  <span class="anchor" id="contact"></span>
-  <div class="page">
-    <h2 id="h-contact"><span class="if-blank">Your turn to write.</span><span class="if-signed">It went all the way through.</span></h2>
-    <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg></figure>
-    <div class="ask-me">
-      <p class="lead">I'm open to developer roles and freelance projects. If you have numbers that need to be right, tell me about them.</p>
+<section class="part last" id="contact" aria-labelledby="h-contact">
+  <div class="end">
+    <div>
+      <h2 id="h-contact">Got a hard <span class="px">problem?</span> Send it over</h2>
+      <p class="lead">I'm open to developer roles and freelance projects.</p>
       <p class="mail"><a href="mailto:talhawaseemabbasi@gmail.com">talhawaseemabbasi@gmail.com</a></p>
-      <p class="acts"><button class="btn" type="button" id="copy-mail">Copy email address</button> <a class="btn quiet" href="assets/Talha_Abbasi_Resume.pdf">Open résumé (PDF)</a></p>
-      <ul class="links">
-        <li><a href="tel:+923155258365">+92 315 5258365</a></li>
-        <li><a href="https://linkedin.com/in/talha-abbasi-16a03b215">LinkedIn</a></li>
-        <li><a href="https://github.com/talhawaseemabbasi">GitHub</a></li>
-        <li>Rawalpindi, Pakistan</li>
-      </ul>
+      <p class="acts"><button class="btn" type="button" id="copy-mail">Copy email address</button><a class="btn" href="assets/Talha_Abbasi_Resume.pdf">Open résumé (PDF)</a></p>
     </div>
+    <div class="scene s-mail" data-scene="mail"></div>
   </div>
+  <ul class="ends"><li><a href="tel:+923155258365">+92 315 5258365</a></li><li><a href="https://linkedin.com/in/talha-abbasi-16a03b215">LinkedIn</a></li><li><a href="https://github.com/talhawaseemabbasi">GitHub</a></li><li>Rawalpindi, Pakistan</li></ul>
 </section>
 
 </main>
+<script src="pixels.js" defer></script>
+<script src="hero.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
