@@ -1,530 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talha Abbasi — Full Stack Web Developer</title>
-<meta name="description" content="Talha Abbasi — Full Stack MERN Developer. React, Node, Express, MongoDB.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0716;
-    --surface:#140f28;
-    --surface-2:#1c1538;
-    --border:#2b2350;
-    --text:#f5f3ff;
-    --muted:#a79cc9;
-    --violet:#8b5cf6;
-    --pink:#ec4899;
-    --orange:#fb923c;
-    --cyan:#22d3ee;
-    --grad: linear-gradient(120deg, var(--violet), var(--pink) 55%, var(--orange));
-    --radius:16px;
-    --display:'Bricolage Grotesque', sans-serif;
-    --body:'Inter', sans-serif;
-    --mono:'JetBrains Mono', monospace;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-  body{
-    background:var(--bg); color:var(--text); font-family:var(--body);
-    line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit; text-decoration:none;}
-  ::selection{background:var(--pink); color:#fff;}
-
-  .orb{position:fixed; border-radius:50%; filter:blur(90px); opacity:0.35; z-index:0; pointer-events:none;}
-  .orb1{width:520px; height:520px; background:var(--violet); top:-160px; left:-140px; animation:float1 16s ease-in-out infinite;}
-  .orb2{width:460px; height:460px; background:var(--pink); top:30%; right:-180px; animation:float2 20s ease-in-out infinite;}
-  .orb3{width:420px; height:420px; background:var(--orange); bottom:-160px; left:20%; animation:float1 18s ease-in-out infinite reverse;}
-  @keyframes float1{0%,100%{transform:translate(0,0);} 50%{transform:translate(40px,60px);}}
-  @keyframes float2{0%,100%{transform:translate(0,0);} 50%{transform:translate(-50px,40px);}}
-
-  .spotlight{
-    position:fixed; width:420px; height:420px; border-radius:50%;
-    background:radial-gradient(circle, rgba(139,92,246,0.14), transparent 70%);
-    pointer-events:none; z-index:0; transform:translate(-50%,-50%);
-    transition:opacity 0.3s;
-  }
-
-  nav{
-    position:fixed; top:18px; left:50%; transform:translateX(-50%);
-    z-index:100; display:flex; align-items:center; gap:4px;
-    background:rgba(20,15,40,0.65); backdrop-filter:blur(16px);
-    border:1px solid var(--border); border-radius:999px;
-    padding:8px; max-width:calc(100% - 32px); overflow-x:auto;
-  }
-  nav a{
-    font-family:var(--mono); font-size:12.5px; color:var(--muted);
-    padding:9px 16px; border-radius:999px; white-space:nowrap;
-    transition:color 0.2s, background 0.2s;
-  }
-  nav a:hover, nav a.active{color:var(--bg); background:var(--cyan);}
-  nav .logo{
-    font-family:var(--display); font-weight:700; font-size:15px;
-    background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
-    padding:9px 14px 9px 16px; margin-right:2px;
-  }
-
-  main{position:relative; z-index:1;}
-  section{padding:150px 8vw 60px; max-width:1180px; margin:0 auto; position:relative;}
-  section + section{padding-top:110px;}
-  .eyebrow{
-    font-family:var(--mono); font-size:12.5px; color:var(--cyan);
-    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:16px;
-    display:inline-flex; align-items:center; gap:8px;
-  }
-  .eyebrow::before{content:""; width:22px; height:1.5px; background:var(--cyan);}
-  h2.title{font-family:var(--display); font-size:clamp(30px,4.4vw,50px); font-weight:700; margin-bottom:14px; line-height:1.1;}
-
-  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s cubic-bezier(.2,.8,.2,1), transform 0.7s cubic-bezier(.2,.8,.2,1);}
-  .reveal.in{opacity:1; transform:translateY(0);}
-
-  #home{padding-top:170px; padding-bottom:70px; min-height:100vh; display:flex; align-items:center;}
-  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center; width:100%;}
-  .hero-kicker{font-family:var(--mono); font-size:13px; color:var(--muted); margin-bottom:22px; display:flex; align-items:center; gap:10px;}
-  .hero-kicker .blob{width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:pulse 2s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
-  h1{
-    font-family:var(--display); font-weight:800; font-size:clamp(40px,6.4vw,80px);
-    line-height:1.02; letter-spacing:-0.02em; margin-bottom:22px;
-  }
-  h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .hero-sub{font-size:clamp(15px,1.6vw,18.5px); color:var(--muted); max-width:520px; margin-bottom:34px;}
-  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
-  .btn{
-    font-family:var(--body); font-weight:600; font-size:14.5px;
-    padding:14px 26px; border-radius:12px; display:inline-flex; align-items:center; gap:8px;
-    transition:transform 0.2s, box-shadow 0.2s;
-  }
-  .btn-primary{background:var(--grad); color:#0a0716;}
-  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(236,72,153,0.5);}
-  .btn-outline{border:1px solid var(--border); color:var(--text); background:var(--surface);}
-  .btn-outline:hover{transform:translateY(-3px); border-color:var(--cyan);}
-  .hero-stats{display:flex; gap:34px; flex-wrap:wrap;}
-  .stat b{font-family:var(--display); font-size:26px; display:block; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .stat span{font-size:12.5px; color:var(--muted); font-family:var(--mono);}
-
-  .photo-wrap{position:relative; display:flex; justify-content:center;}
-  .blob-shape{
-    width:min(360px,90%); aspect-ratio:1/1; position:relative;
-    border-radius:62% 38% 55% 45% / 45% 55% 45% 55%;
-    background:var(--grad); padding:6px;
-    animation:morph 10s ease-in-out infinite;
-    box-shadow:0 40px 80px -30px rgba(139,92,246,0.55);
-  }
-  @keyframes morph{
-    0%,100%{border-radius:62% 38% 55% 45% / 45% 55% 45% 55%;}
-    50%{border-radius:45% 55% 40% 60% / 55% 45% 60% 40%;}
-  }
-  .blob-shape .inner{
-    width:100%; height:100%; border-radius:inherit; overflow:hidden;
-    background:var(--surface); display:flex; align-items:center; justify-content:center;
-  }
-  .blob-shape .inner img{width:100%; height:100%; object-fit:cover; display:block;}
-  .blob-shape .initials{font-family:var(--display); font-weight:800; font-size:96px; color:var(--muted); opacity:0.5;}
-  .floaty{
-    position:absolute; font-family:var(--mono); font-size:12px; color:var(--bg);
-    background:var(--cyan); padding:7px 13px; border-radius:999px; font-weight:600;
-    box-shadow:0 10px 24px -8px rgba(34,211,238,0.5);
-  }
-  .floaty.f1{top:8%; left:-6%; animation:bob 5s ease-in-out infinite;}
-  .floaty.f2{bottom:14%; right:-8%; background:var(--pink); color:#fff; animation:bob 6s ease-in-out infinite 0.6s;}
-  .floaty.f3{top:48%; right:-12%; background:var(--orange); color:#2a1400; animation:bob 5.5s ease-in-out infinite 1.1s;}
-  @keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
-
-  .marquee{
-    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
-    padding:22px 0; overflow:hidden; white-space:nowrap; margin-top:60px;
-  }
-  .marquee-track{display:inline-flex; gap:48px; animation:scroll 26s linear infinite;}
-  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
-  .marquee-track span{
-    font-family:var(--display); font-size:20px; font-weight:600; color:var(--muted);
-    display:inline-flex; align-items:center; gap:14px;
-  }
-  .marquee-track span::after{content:"✦"; color:var(--cyan); font-size:14px;}
-
-  .quote{
-    font-family:var(--display); font-weight:500; font-size:clamp(22px,3vw,34px);
-    line-height:1.35; color:var(--text); border-left:3px solid; border-image:var(--grad) 1;
-    padding-left:28px; max-width:820px;
-  }
-  .quote .accent{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
-
-  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
-  .skill-card{
-    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-    padding:22px 22px 20px; transition:transform 0.25s, border-color 0.25s;
-  }
-  .skill-card:hover{transform:translateY(-5px); border-color:var(--cyan);}
-  .skill-card .sc-head{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
-  .sc-dot{width:10px; height:10px; border-radius:3px; background:var(--grad);}
-  .skill-card h3{font-family:var(--display); font-size:17px; font-weight:700;}
-  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
-  .skill-tags span{font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface-2); padding:5px 10px; border-radius:6px; border:1px solid var(--border);}
-
-  .timeline{position:relative; padding-left:32px;}
-  .timeline::before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--grad); border-radius:2px;}
-  .tl-item{position:relative; margin-bottom:46px;}
-  .tl-item:last-child{margin-bottom:0;}
-  .tl-item::before{
-    content:""; position:absolute; left:-32px; top:4px; width:14px; height:14px; border-radius:50%;
-    background:var(--bg); border:3px solid var(--cyan);
-  }
-  .tl-date{font-family:var(--mono); font-size:12px; color:var(--cyan); margin-bottom:6px; display:block;}
-  .tl-role{font-family:var(--display); font-size:21px; font-weight:700; margin-bottom:4px;}
-  .tl-org{color:var(--muted); font-size:13.5px; margin-bottom:14px; font-family:var(--mono);}
-  .tl-list{list-style:none; display:flex; flex-direction:column; gap:8px;}
-  .tl-list li{color:var(--muted); font-size:15px; padding-left:20px; position:relative;}
-  .tl-list li::before{content:"›"; position:absolute; left:0; color:var(--pink); font-weight:700;}
-
-  .proj-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px;}
-  .proj-card{
-    position:relative; border-radius:var(--radius); overflow:hidden;
-    background:var(--surface); border:1px solid var(--border);
-    transition:transform 0.3s, box-shadow 0.3s;
-  }
-  .proj-card:hover{transform:translateY(-6px); box-shadow:0 30px 60px -24px rgba(139,92,246,0.35);}
-  .proj-cover{
-    height:150px; display:flex; align-items:center; justify-content:center;
-    font-family:var(--display); font-weight:800; font-size:28px; color:rgba(255,255,255,0.92);
-    position:relative; overflow:hidden;
-  }
-  .proj-cover::after{content:""; position:absolute; inset:0; background:rgba(10,7,22,0.15);}
-  .proj-cover span{position:relative; z-index:1;}
-  .cover-1{background:linear-gradient(135deg,var(--violet),var(--pink));}
-  .cover-2{background:linear-gradient(135deg,var(--pink),var(--orange));}
-  .cover-3{background:linear-gradient(135deg,var(--cyan),var(--violet));}
-  .cover-4{background:linear-gradient(135deg,var(--orange),var(--cyan));}
-  .cover-5{background:linear-gradient(135deg,var(--violet),var(--cyan));}
-  .cover-6{background:linear-gradient(135deg,var(--orange),var(--pink));}
-  .proj-body{padding:22px 22px 24px;}
-  .proj-body .ptag{font-family:var(--mono); font-size:11px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; display:block;}
-  .proj-body h3{font-family:var(--display); font-size:19px; font-weight:700; margin-bottom:10px;}
-  .proj-body p{color:var(--muted); font-size:14.5px; margin-bottom:16px;}
-  .proj-tags{display:flex; flex-wrap:wrap; gap:7px;}
-  .proj-tags span{font-family:var(--mono); font-size:11px; background:var(--surface-2); color:var(--text); padding:4px 9px; border-radius:5px; border:1px solid var(--border);}
-
-  .edu-card{
-    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-    padding:30px 32px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
-  }
-  .edu-card h3{font-family:var(--display); font-size:20px; font-weight:700; margin-bottom:6px;}
-  .edu-card p{color:var(--muted); font-size:13.5px; font-family:var(--mono);}
-  .cert-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px;}
-  .cert-item{
-    display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--muted);
-    border:1px solid var(--border); border-radius:10px; padding:13px 16px; background:var(--surface);
-    transition:border-color 0.2s;
-  }
-  .cert-item:hover{border-color:var(--pink);}
-  .cert-item .ci-dot{width:8px; height:8px; border-radius:50%; background:var(--grad); flex-shrink:0;}
-
-  #contact{padding-bottom:120px;}
-  .contact-card{
-    background:var(--surface); border:1px solid var(--border); border-radius:24px;
-    padding:56px 8vw; text-align:center; position:relative; overflow:hidden;
-  }
-  .contact-card::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%, rgba(139,92,246,0.18), transparent 60%);}
-  .contact-card h2{position:relative; font-family:var(--display); font-size:clamp(28px,4.4vw,46px); font-weight:800; margin-bottom:16px;}
-  .contact-card p{position:relative; color:var(--muted); max-width:520px; margin:0 auto 32px;}
-  .contact-links{position:relative; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
-  footer{text-align:center; padding:34px; font-family:var(--mono); font-size:11.5px; color:var(--muted);}
-
-  @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr; gap:50px;}
-    .photo-wrap{order:-1;}
-    .blob-shape{width:min(280px,70%);}
-    section{padding:110px 6vw 20px;}
-    .floaty{display:none;}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talha Abbasi, full stack developer</title>
+<meta name="description" content="Talha Abbasi is a full stack developer working in TypeScript, React and Node.js. He builds quotation, ordering, payment and trading software. Try working models of each.">
+<link rel="canonical" href="https://talhawaseemabbasi.github.io/portfolio/">
+<meta name="theme-color" content="#F4F7FB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talha Abbasi builds software where the numbers have to be right">
+<meta property="og:description" content="Full stack developer. TypeScript, React, Node.js. Working models of a quotation engine, a pizza builder and a trading system.">
+<meta property="og:url" content="https://talhawaseemabbasi.github.io/portfolio/">
+<meta property="og:image" content="https://talhawaseemabbasi.github.io/portfolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Talha Abbasi","jobTitle":"Full Stack Developer","worksFor":{"@type":"Organization","name":"Codynex","url":"https://codynex.com/"},"alumniOf":"Capital University of Science and Technology","address":{"@type":"PostalAddress","addressLocality":"Rawalpindi","addressCountry":"PK"},"email":"mailto:talhawaseemabbasi@gmail.com","url":"https://talhawaseemabbasi.github.io/portfolio/","sameAs":["https://github.com/talhawaseemabbasi","https://linkedin.com/in/talha-abbasi-16a03b215"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to the work</a>
 
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
-<div class="spotlight" id="spotlight"></div>
+<!-- The one signature. Every copy on the page points at #ink. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="ink"></g>
+    <filter id="grain" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.6" result="holes"/>
+      <feComposite in="SourceGraphic" in2="holes" operator="in"/>
+    </filter>
+  </defs>
+</svg>
 
-<nav id="nav">
-  <span class="logo">TA</span>
-  <a href="#home" data-target="home">home</a>
-  <a href="#about" data-target="about">about</a>
-  <a href="#skills" data-target="skills">skills</a>
-  <a href="#experience" data-target="experience">experience</a>
-  <a href="#projects" data-target="projects">projects</a>
-  <a href="#education" data-target="education">education</a>
-  <a href="#contact" data-target="contact">contact</a>
-</nav>
+<header class="bar">
+  <a class="bar-name" href="#top">Talha Abbasi</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a class="bar-cv" href="assets/Talha_Abbasi_Resume.pdf">Résumé<span class="wide">&nbsp;(PDF)</span></a>
+  </nav>
+</header>
 
 <main>
-  <section id="home">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-kicker"><span class="blob"></span>FULL STACK DEVELOPER AT CODYNEX (US)</div>
-        <h1>Talha Abbasi<br>builds <span class="grad">full-stack</span><br>web experiences.</h1>
-        <p class="hero-sub">MERN stack developer turning ideas into fast, responsive, production-ready apps — from 3D web experiences to database schema to pixel-perfect UI.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#projects">See my work →</a>
-          <a class="btn btn-outline" href="mailto:talhawaseemabbasi@gmail.com">Get in touch</a>
+
+<section class="sheet hero" data-ply="white" aria-labelledby="h-top">
+  <span class="anchor" id="top"></span>
+  <div class="page">
+    <h1 id="h-top">Talha Abbasi builds software where the numbers have to be right.</h1>
+
+    <div class="intro">
+      <p>I'm a full stack developer at Codynex, working in TypeScript, React and Node.js. I've built a quotation system, a pizza shop's ordering, online payments, and a trading bot that would rather hold cash than guess.</p>
+      <p><a class="btn" href="mailto:talhawaseemabbasi@gmail.com">Email Talha</a><a class="btn quiet cv-small" href="assets/Talha_Abbasi_Resume.pdf">Résumé</a></p>
+    </div>
+
+    <div class="pad" id="pad">
+      <div class="pad-sheet p4" aria-hidden="true"></div>
+      <div class="pad-sheet p3" aria-hidden="true"></div>
+      <div class="pad-sheet p2" aria-hidden="true"></div>
+      <div class="pad-top">
+        <p class="pad-label" id="pad-label">Sign here. It goes through to every page below.</p>
+        <svg class="pad-ink" id="pad-ink" viewBox="0 0 600 190" role="img" aria-labelledby="pad-label">
+          <path class="pad-line" d="M24 150H576"/>
+          <path class="pad-x" d="M26 118l18 20M44 118l-18 20"/>
+          <use href="#ink"/>
+        </svg>
+        <div class="pad-tools">
+          <label for="typed">Or type your name</label>
+          <input id="typed" type="text" maxlength="22" autocomplete="off" spellcheck="false">
+          <button type="button" id="clear" hidden>Clear</button>
         </div>
-        <div class="hero-stats">
-          <div class="stat"><b>6+</b><span>PROJECTS SHIPPED</span></div>
-          <div class="stat"><b>1</b><span>INTERNSHIP</span></div>
-          <div class="stat"><b>8</b><span>CERTIFICATIONS</span></div>
-        </div>
-      </div>
-      <div class="photo-wrap">
-        <div class="blob-shape">
-          <div class="inner">
-            <img src="profile.jpg" alt="Talha Abbasi">
-          </div>
-        </div>
-        <span class="floaty f1">⚛ React</span>
-        <span class="floaty f2">🍃 MongoDB</span>
-        <span class="floaty f3">⬢ Node</span>
       </div>
     </div>
 
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>JavaScript</span><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>REST APIs</span><span>Git &amp; GitHub</span>
-        <span>JavaScript</span><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>REST APIs</span><span>Git &amp; GitHub</span>
-      </div>
+    <img class="portrait" src="assets/img/portrait.webp" width="1430" height="1980" alt="Talha Abbasi in a dark double-breasted suit, printed as a blue halftone" fetchpriority="high">
+  </div>
+</section>
+
+<section class="sheet quote" data-ply="canary" aria-labelledby="h-quote">
+  <span class="anchor" id="work"></span>
+  <div class="page">
+    <div class="head">
+      <h2 id="h-quote">QuoteIQ prices a ship's shopping list.</h2>
+      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
     </div>
-  </section>
 
-  <section id="about">
-    <div class="eyebrow">about</div>
-    <p class="quote reveal">Computer Science graduate and full-stack developer with hands-on experience building <span class="accent">scalable web applications</span> using the MERN stack — skilled in responsive UI, RESTful APIs, and end-to-end product delivery.</p>
-  </section>
-
-  <section id="skills">
-    <div class="eyebrow">skills.json</div>
-    <h2 class="title reveal">What I work with</h2>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>Languages</h3></div>
-        <div class="skill-tags"><span>JavaScript</span><span>C</span><span>C++</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>Frontend</h3></div>
-        <div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>React.js</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>Backend</h3></div>
-        <div class="skill-tags"><span>Node.js</span><span>Express.js</span><span>REST APIs</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>Database</h3></div>
-        <div class="skill-tags"><span>MongoDB</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>Tools</h3></div>
-        <div class="skill-tags"><span>Git</span><span>GitHub</span><span>Jira</span><span>VS Code</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>QA &amp; Testing</h3></div>
-        <div class="skill-tags"><span>Manual Testing</span><span>Test Case Design</span><span>Bug Reporting</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>3D &amp; Interactive Web</h3></div>
-        <div class="skill-tags"><span>Three.js</span><span>WebGL</span><span>Interactive Visualisation</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>Payments &amp; Fintech</h3></div>
-        <div class="skill-tags"><span>Payment Gateway Integration</span><span>Secure Checkout</span></div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="sc-head"><span class="sc-dot"></span><h3>DevOps</h3></div>
-        <div class="skill-tags"><span>Docker</span><span>Containerised Deployment</span></div>
-      </div>
+    <div class="story">
+      <p class="lead">Ships send suppliers long, untidy spreadsheets. QuoteIQ matches each line to stock and supplier lists, prices it, and hands back a one-sheet Excel quotation.</p>
+      <p>I'm one of three core developers, with more than 270 commits. I built the supplier price-list imports, the markup engine and the client's export format. I also redesigned the Products, Settings and Export screens, and fixed the parsing for odd headings, wrong sheet sizes and units like kilos to pounds.</p>
+      <dl class="facts">
+        <div><dt>Built for</dt><dd>A ship supplier, at Codynex</dd></div>
+        <div><dt>Sized for</dt><dd>About 5,000 lines a day</dd></div>
+        <div><dt>Stack</dt><dd>NestJS, PostgreSQL with pgvector, Kysely, React 19, TanStack Query</dd></div>
+      </dl>
     </div>
-  </section>
 
-  <section id="experience">
-    <div class="eyebrow">experience</div>
-    <h2 class="title reveal">Where I've worked</h2>
-    <div class="timeline">
-      <div class="tl-item reveal">
-        <span class="tl-date">2025 — PRESENT</span>
-        <div class="tl-role">Full Stack Developer</div>
-        <div class="tl-org">Codynex · Full-time, Remote (US-based company)</div>
-        <ul class="tl-list">
-          <li>Develop and maintain full-stack web applications end-to-end using the MERN stack, across frontend, backend, and API layers</li>
-          <li>Build responsive React.js interfaces and RESTful APIs with Node.js and Express.js, focused on clean, production-ready code</li>
-          <li>Collaborate with a distributed remote team, owning features from requirement through development, testing, and deployment</li>
-        </ul>
+    <div class="model ladder" id="ladder">
+      <h3>Try the markup engine</h3>
+      <p class="model-help">Six places can set a markup. The highest one switched on wins. The item and prices are made up.</p>
+      <p class="ask">Customer asks for <strong>tomatoes, fresh, 25 kg</strong>. The supplier charges <strong>$0.87 a pound</strong>.</p>
+      <ol class="rungs">
+        <li data-on="0"><label class="sw"><input type="checkbox"><span>This line only</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for this line only, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="25"><i aria-hidden="true">%</i></label></li>
+        <li data-on="1"><label class="sw"><input type="checkbox" checked><span>This customer, this category</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for this customer and category, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="18"><i aria-hidden="true">%</i></label></li>
+        <li data-on="1"><label class="sw"><input type="checkbox" checked><span>The supplier</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for the supplier, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="15"><i aria-hidden="true">%</i></label></li>
+        <li data-on="1"><label class="sw"><input type="checkbox" checked><span>The category</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for the category, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="22"><i aria-hidden="true">%</i></label></li>
+        <li data-on="0"><label class="sw"><input type="checkbox"><span>The customer</span></label><span class="state"></span><label class="pct"><span class="vh">Markup for the customer, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="12"><i aria-hidden="true">%</i></label></li>
+        <li data-on="1" class="base"><span class="sw"><span>The whole quotation</span></span><span class="state"></span><label class="pct"><span class="vh">Markup for the whole quotation, percent</span><input type="number" inputmode="decimal" min="0" max="200" step="0.5" value="10"><i aria-hidden="true">%</i></label></li>
+      </ol>
+      <div class="sum">
+        <dl>
+          <div><dt>Quantity</dt><dd id="q-qty">55.1156 lb</dd></div>
+          <div><dt>Unit price</dt><dd id="q-unit">$1.03</dd></div>
+        </dl>
+        <p class="total"><span>Line total</span><output id="q-total">$56.77</output></p>
       </div>
-      <div class="tl-item reveal">
-        <span class="tl-date">JUL 2025 — SEP 2025</span>
-        <div class="tl-role">Full Stack Developer Intern</div>
-        <div class="tl-org">Arcana Info · Islamabad, Pakistan (Onsite)</div>
-        <ul class="tl-list">
-          <li>Collaborated with cross-functional teams to develop and deploy full-stack web applications using the MERN stack</li>
-          <li>Built and maintained responsive frontend components, RESTful APIs, and backend services</li>
-          <li>Contributed to production-ready features by writing clean, maintainable, well-documented code</li>
-        </ul>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-date">JAN 2025 — FEB 2025</span>
-        <div class="tl-role">Volunteer</div>
-        <div class="tl-org">EHD Foundation</div>
-        <ul class="tl-list">
-          <li>Contributed to community service initiatives and social welfare programs</li>
-        </ul>
-      </div>
+      <p class="float">Money is kept as exact decimals. Left to ordinary JavaScript numbers, this total comes out as <span id="q-float">56.769068</span>.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="projects">
-    <div class="eyebrow">projects</div>
-    <h2 class="title reveal">Things I've shipped</h2>
-    <div class="proj-grid">
-      <div class="proj-card reveal">
-        <div class="proj-cover cover-6"><span>🍕 Pizza</span></div>
-        <div class="proj-body">
-          <span class="ptag">Three.js · MERN · Payments</span>
-          <h3>3D Animated Pizza Ordering Platform</h3>
-          <p>Interactive pizza ordering site with a real-time animated 3D build experience — customize dough, sauce, cheese, and toppings on a live Three.js model, then check out through a full secure payment flow.</p>
-          <div class="proj-tags"><span>Three.js</span><span>WebGL</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Payments</span></div>
-          <a class="btn btn-outline" style="margin-top:14px; padding:10px 18px; font-size:13px;" href="https://papa-star-pizza.netlify.app/" target="_blank" rel="noopener">Visit live site →</a>
+<section class="sheet pizza" data-ply="pink" aria-labelledby="h-pizza">
+  <span class="anchor" id="papa-star"></span>
+  <div class="page">
+    <div class="head">
+      <h2 id="h-pizza">Papa Star adds up the pizza while you build it.</h2>
+      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
+    </div>
+
+    <div class="kitchen">
+    <div class="table" id="table">
+      <svg id="pie" viewBox="0 0 640 640" role="img" aria-label="Your pizza">
+        <circle class="crust" cx="320" cy="320" r="306"/>
+        <circle class="sauce" cx="320" cy="320" r="268"/>
+        <path class="cheese" d="M320 66c70-4 112 26 154 56s78 74 92 128-2 116-22 164-68 88-114 116-98 42-152 36-100-26-142-62-68-80-80-134 0-108 26-158 62-90 110-116 86-28 128-30Z"/>
+        <g id="tops"></g>
+        <path id="cut" class="cut" d="M320 20V620"/>
+      </svg>
+    </div>
+
+    <form class="model builder" id="builder">
+      <h3>Build one</h3>
+      <p class="model-help">Same rule as the real builder: a topping on half costs the same as on the whole.</p>
+      <fieldset class="seg"><legend class="vh">Size</legend><span aria-hidden="true">Size</span><div class="row">
+        <label><input type="radio" name="size" value="12" checked><span>12 inch</span></label>
+        <label><input type="radio" name="size" value="16"><span>16 inch</span></label>
+      </div></fieldset>
+      <div id="toppings"></div>
+      <div class="bill">
+        <ul id="bill"></ul>
+        <p class="total"><span>Total</span><output id="p-total">$18.00</output></p>
+      </div>
+    </form>
+    </div>
+
+    <div class="story">
+      <p class="lead">An ordering site and admin for a pizzeria in Katy, Texas. I was the lead contributor.</p>
+      <p>I built the six-step Build Your Own flow with its live bill, toppings by the half and a cart. Behind a login, staff manage orders, prices, availability and promotions. The codebase has more than 120 unit tests and end-to-end tests in Playwright, and ships with Docker and GitLab CI.</p>
+      <dl class="facts">
+        <div><dt>Stack</dt><dd>Next.js 16, TypeScript, Zustand, Express 5, MongoDB</dd></div>
+        <div><dt>See it</dt><dd><a href="https://papa-star-pizza.netlify.app/">The 3D pizza builder</a><br><a href="https://papastarpizza.com/">The restaurant's site</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sheet trade" data-ply="green" aria-labelledby="h-trade">
+  <span class="anchor" id="trademind"></span>
+  <div class="page">
+    <div class="head">
+      <h2 id="h-trade">TradeMind tested 71 strategies and trusted none.</h2>
+      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
+    </div>
+
+    <div class="model odds" id="odds">
+      <div class="odds-top">
+        <div>
+          <h3>How often would luck alone do this well?</h3>
+          <p class="model-help">Each square is one strategy, corrected for testing so many at once. Drag the line to choose how much luck to allow. The plan fixed it at 5% before any test ran.</p>
         </div>
+        <p class="verdict"><span id="o-count">0 of 71 clear the line</span><output id="o-verdict">Hold cash</output></p>
       </div>
-      <div class="proj-card reveal">
-        <div class="proj-cover cover-1"><span>InternSeek</span></div>
-        <div class="proj-body">
-          <span class="ptag">Final Year Project</span>
-          <h3>AI-Powered Internship Platform</h3>
-          <p>Matches students with relevant internships using an AI-powered engine, plus an AI mock-interview module, REST APIs, and user authentication on a responsive UI.</p>
-          <div class="proj-tags"><span>MongoDB</span><span>Express</span><span>React</span><span>Node</span><span>AI Matching</span></div>
+      <div class="plot-row">
+        <div class="plot" id="plot">
+          <output class="flag" id="o-pct" for="luck" aria-hidden="true">5%</output>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <input id="luck" type="range" min="1" max="100" step="1" value="5" aria-label="How much luck to allow, percent">
+          <div class="axis" aria-hidden="true"><span>Rarely</span><span>Nearly always</span></div>
         </div>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-cover cover-2"><span>IG Clone</span></div>
-        <div class="proj-body">
-          <span class="ptag">MERN Stack</span>
-          <h3>Instagram Clone</h3>
-          <p>Full-stack social media app with secure authentication, post management, RESTful APIs, and reusable React.js components.</p>
-          <div class="proj-tags"><span>MongoDB</span><span>Express</span><span>React</span><span>Node</span></div>
-        </div>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-cover cover-3"><span>PharmaSys</span></div>
-        <div class="proj-body">
-          <span class="ptag">React.js</span>
-          <h3>Pharmacy Management System</h3>
-          <p>Responsive interface for medicine and inventory management with dynamic UI components for improved usability and performance.</p>
-          <div class="proj-tags"><span>React</span><span>UI/UX</span></div>
-        </div>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-cover cover-4"><span>Kansai</span></div>
-        <div class="proj-body">
-          <span class="ptag">Full-Stack · Built with Claude Code</span>
-          <h3>Kansai Group — Used Car Export Platform</h3>
-          <p>Full-stack rebuild of a Japan-based used car export and auction brokerage site: role-based admin panel, vehicle listings with bid requests, cargo tracking, and bilingual (EN/JA) pages.</p>
-          <div class="proj-tags"><span>Next.js 16</span><span>TypeScript</span><span>Tailwind CSS v4</span><span>Prisma</span><span>PostgreSQL</span><span>NextAuth</span></div>
-        </div>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-cover cover-5"><span>Island</span></div>
-        <div class="proj-body">
-          <span class="ptag">Desktop App · Built with Claude Code</span>
-          <h3>Dynamic Island for Windows 11</h3>
-          <p>An Electron-based Dynamic Island clone for Windows: a docked pill that morphs to show Now Playing media, battery status, volume changes, and notifications, with a click-to-expand control panel powered by native PowerShell/WinRT/COM data providers.</p>
-          <div class="proj-tags"><span>Electron</span><span>Node.js</span><span>PowerShell</span><span>WinRT/COM</span><span>electron-builder</span></div>
-        </div>
+        <div class="aside"><div class="few" id="few" aria-hidden="true"></div><p>16 made too few trades to judge</p></div>
       </div>
     </div>
-  </section>
 
-  <section id="education">
-    <div class="eyebrow">education &amp; certs</div>
-    <h2 class="title reveal">Background</h2>
-    <div class="edu-card reveal">
-      <div>
-        <h3>BS Computer Science</h3>
-        <p>Capital University of Science and Technology (CUST)</p>
-      </div>
-      <p>Graduated July 2026</p>
+    <div class="story">
+      <p class="lead">A crypto trading system I built on my own time. It trades on paper only, and real trading stays locked behind 20 requirements.</p>
+      <p>A risk engine blocks a trade whenever it isn't sure, and every decision to buy, sell, hold or suspend comes with its reasons. I registered the research plan first, then tested on 2019 to 2025 data with walk-forward testing and Holm correction. The research and production engines agree on 99.2% of entries.</p>
+      <dl class="facts">
+        <div><dt>Stack</dt><dd>Python, Freqtrade and FreqAI, FastAPI, React, Docker</dd></div>
+        <div><dt>Tests</dt><dd>More than 900 in Python, 80 in the frontend</dd></div>
+        <div><dt>Exchange check</dt><dd>11 of 11 passed on the Binance testnet</dd></div>
+      </dl>
     </div>
-    <div class="cert-grid">
-      <div class="cert-item reveal"><span class="ci-dot"></span>Claude Code 101</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>Claude Code in Action</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>Claude 101</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>Introduction to Agent Skills</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>AI Fluency for Educators</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>Introduction to AI</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>Introduction to Frontend Development</div>
-      <div class="cert-item reveal"><span class="ci-dot"></span>Full Stack Developer</div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <div class="contact-card reveal">
-      <h2>Let's build something great.</h2>
-      <p>Open to Web Developer roles and freelance MERN projects. Reach out any way that works for you.</p>
-      <p style="font-family:var(--mono); font-size:13px; color:var(--muted); margin-top:-20px; margin-bottom:32px; position:relative;">📍 Based in Rawalpindi, Pakistan</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:talhawaseemabbasi@gmail.com">✉ Email me</a>
-        <a class="btn btn-outline" href="tel:+923155258365">☎ +92 315 5258365</a>
-        <a class="btn btn-outline" href="https://github.com/talhawaseemabbasi" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-outline" href="https://linkedin.com/in/talha-abbasi-16a03b215" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+<section class="sheet more" data-ply="blue" aria-labelledby="h-more">
+  <span class="anchor" id="more"></span>
+  <div class="page">
+    <div class="head">
+      <h2 id="h-more">More things I've built</h2>
+      <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg><figcaption></figcaption></figure>
     </div>
-  </section>
+    <div class="shots">
+      <a class="shot" href="https://supnex.app/">
+        <img src="assets/img/supnex.webp" width="1600" height="1000" loading="lazy" alt="Supnex homepage with the headline Your store never sleeps">
+        <h3>Supnex</h3>
+        <p>AI chat and voice for Shopify stores. I moved the homepage redesign into the React app and connected its pricing to Stripe.</p>
+      </a>
+      <a class="shot" href="https://codynex.com/">
+        <img src="assets/img/codynex.webp" width="1600" height="1000" loading="lazy" alt="Codynex homepage with an animated 3D scene beside the headline">
+        <h3>Codynex</h3>
+        <p>The company's own site. I built it with a Three.js hero scene and staging previews for design drafts.</p>
+      </a>
+    </div>
+    <ul class="others">
+      <li><h3>TwoBrackets</h3><p>An agency site I designed and built alone, with a WebGL particle hero and light and dark themes.</p><p class="with">Next.js, TypeScript, GSAP, Three.js</p></li>
+      <li><h3>InternSeek</h3><p>My final year project. It matches students with internships and runs AI mock interviews.</p><p class="with">MongoDB, Express, React, Node.js</p></li>
+      <li><h3>Kansai Group</h3><p>A used car exporter in Japan: listings with bid requests, cargo tracking, an admin with roles, in English and Japanese.</p><p class="with">Next.js 16, Prisma, PostgreSQL</p></li>
+      <li><h3>Dynamic Island for Windows</h3><p>A small pill at the top of Windows 11 that opens to show music, battery, volume and notifications.</p><p class="with">Electron, Node.js, PowerShell</p></li>
+    </ul>
+  </div>
+</section>
 
-  <footer>built by Talha Abbasi · Rawalpindi, Pakistan · © 2026</footer>
+<section class="sheet record" data-ply="white" aria-labelledby="h-exp">
+  <span class="anchor" id="experience"></span>
+  <div class="page">
+    <h2 id="h-exp">Experience</h2>
+    <div class="jobs">
+      <article><h3>Codynex</h3><p class="when">2025 to present</p><div><p class="role">Full stack developer, full-time and remote</p><p>QuoteIQ, Papa Star Pizza, and the Supnex and Codynex websites. I take features from requirement to deployment with a distributed team.</p></div></article>
+      <article><h3>Arcana Info</h3><p class="when">July to September 2025</p><div><p class="role">Full stack developer intern, Islamabad</p><p>React components and Node.js and Express APIs on MongoDB for client web apps.</p></div></article>
+      <article><h3>CUST, Islamabad</h3><p class="when">Graduated July 2026</p><div><p class="role">BS Computer Science</p><p>Capital University of Science and Technology.</p></div></article>
+    </div>
+    <div class="skills">
+      <h2>What I work with</h2>
+      <dl>
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, HTML, CSS, C++</dd></div>
+        <div><dt>Frontend</dt><dd>React, Next.js, React Router 7, Vite, Tailwind CSS, Zustand, TanStack Query, GSAP, Motion, Three.js</dd></div>
+        <div><dt>Backend and data</dt><dd>Node.js, NestJS, Express, FastAPI, PostgreSQL, pgvector, Kysely, MongoDB, zod, ExcelJS</dd></div>
+        <div><dt>Testing</dt><dd>Vitest, Playwright, pytest, ruff, mypy, oxlint, ESLint, Prettier</dd></div>
+        <div><dt>Shipping</dt><dd>Docker Compose, nginx, GitLab CI, GitHub Actions, Netlify, Stripe, Git, Jira, Claude Code</dd></div>
+        <div><dt>Certificates</dt><dd>Full Stack Developer, Introduction to Frontend Development, Introduction to AI, AI Fluency for Educators, Claude 101, Claude Code 101, Claude Code in Action, Introduction to Agent Skills</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sheet last" data-ply="carbon" aria-labelledby="h-contact">
+  <span class="anchor" id="contact"></span>
+  <div class="page">
+    <h2 id="h-contact"><span class="if-blank">Your turn to write.</span><span class="if-signed">It went all the way through.</span></h2>
+    <figure class="copy" aria-hidden="true"><svg viewBox="0 0 600 190"><path class="pad-line" d="M24 150H576"/><use href="#ink"/></svg></figure>
+    <div class="ask-me">
+      <p class="lead">I'm open to developer roles and freelance projects. If you have numbers that need to be right, tell me about them.</p>
+      <p class="mail"><a href="mailto:talhawaseemabbasi@gmail.com">talhawaseemabbasi@gmail.com</a></p>
+      <p class="acts"><button class="btn" type="button" id="copy-mail">Copy email address</button> <a class="btn quiet" href="assets/Talha_Abbasi_Resume.pdf">Open résumé (PDF)</a></p>
+      <ul class="links">
+        <li><a href="tel:+923155258365">+92 315 5258365</a></li>
+        <li><a href="https://linkedin.com/in/talha-abbasi-16a03b215">LinkedIn</a></li>
+        <li><a href="https://github.com/talhawaseemabbasi">GitHub</a></li>
+        <li>Rawalpindi, Pakistan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 </main>
-
-<script>
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const spot = document.getElementById('spotlight');
-  if(!reduced){
-    window.addEventListener('mousemove', (e)=>{
-      spot.style.left = e.clientX + 'px';
-      spot.style.top = e.clientY + 'px';
-    });
-  } else {
-    spot.style.display = 'none';
-  }
-
-  const navLinks = [...document.querySelectorAll('#nav a')];
-  navLinks.forEach(link=>{
-    link.addEventListener('click', (e)=>{
-      e.preventDefault();
-      document.getElementById(link.dataset.target).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
-    });
-  });
-  const sections = [...document.querySelectorAll('main section')];
-  const navObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        navLinks.forEach(l=> l.classList.toggle('active', l.dataset.target === entry.target.id));
-      }
-    });
-  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
-  sections.forEach(s=>navObserver.observe(s));
-
-  const revealObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('in');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, {threshold:0.12});
-  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-</script>
-
+<script src="main.js" defer></script>
 </body>
 </html>
